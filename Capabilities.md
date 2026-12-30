@@ -53,7 +53,7 @@ Full feature reference for the Matrix AI-powered React component editor.
 
 | Tab | Panel | What it does |
 |-----|-------|-------------|
-| ⚡ | **Templates** | 30+ prebuilt components: dashboards, forms, tables, modals, cards, nav bars, charts, sidebars |
+| ⚡ | **Templates** | 20 prebuilt components: dashboards, forms, tables, modals, cards, nav bars, charts, sidebars |
 | 🎨 | **Style** | Tailwind style-system presets |
 | 🎛 | **Tokens** | Inject CSS variables (`--color-primary`, `--font-family`, etc.); Dark/Light presets; Google Fonts live switching; AI palette generator |
 | ✨ | **Animation** | Fade In, Slide Up, Bounce and more; duration/easing controls; one-click inject into code |

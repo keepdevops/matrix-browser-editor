@@ -21,7 +21,7 @@ npm run server     # http://localhost:3001
 - **AI Chat** — describe a component; attach a screenshot to edit visually; inline AI editing with diff preview
 - **Live Preview** — real-time Babel render; responsive viewports (375px / 768px / full); split, themes, and inspector
 - **Code Editor** — Monaco (TSX/JSX/TS/JS); Prettier; diff mode; version history; draft autosave
-- **Templates** — 30+ prebuilt components ready to load and customise
+- **Templates** — 20 prebuilt components ready to load and customise
 - **Design Tokens** — CSS variables, Google Fonts, Dark/Light presets, AI palette generator
 - **Animation** — preset library (Fade In, Slide Up, Bounce…) injected directly into component code
 - **Canvas** — drag Library components onto a Puck canvas and export as `ComposedPage`
