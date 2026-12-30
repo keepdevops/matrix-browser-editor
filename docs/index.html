@@ -173,9 +173,11 @@ npm install
 
 <span class="cmt"># Required for inline edits, review, audit, tests, docs, palette, stories</span>
 export ANTHROPIC_API_KEY=your-key
-<span class="cmt"># Optional — chat generation via Model panel (/api/agent)</span>
-export LLAMA_CPP_URL=http://localhost:8080
-export SWARM_URL=http://localhost:3002
+<span class="cmt"># Optional chat backends — uncomment only if that server is running.</span>
+<span class="cmt"># With LLAMA_CPP_URL set, the default Model panel (llamacpp) will not</span>
+<span class="cmt"># fall back to Claude when llama-server is down.</span>
+<span class="cmt"># export LLAMA_CPP_URL=http://localhost:8080</span>
+<span class="cmt"># export SWARM_URL=http://localhost:3002</span>
 
 npm run server
 <span class="cmt"># http://localhost:3001</span>

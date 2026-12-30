@@ -371,11 +371,13 @@ test('rapid code changes do not cause stale preview', async ({ page }) => {
 // 14. Copy button with no code
 // ---------------------------------------------------------------------------
 
-test('copy button with default code does not crash', async ({ page }) => {
+test('copy button with default code does not crash', async ({ page, browserName }) => {
   await load(page);
 
-  // Grant clipboard permissions
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Firefox and WebKit reject these permission names
+  if (browserName === 'chromium') {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  }
 
   const copyBtn = page.locator('button').filter({ hasText: 'Copy' }).first();
   await copyBtn.click();
