@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Matrix Editor">
+  <rect width="64" height="64" rx="14" fill="#0b1520"/>
+  <!-- split panes: code | preview -->
+  <rect x="12" y="14" width="18" height="36" rx="3" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="34" y="14" width="18" height="36" rx="3" fill="none" stroke="#7dd3fc" stroke-width="2" opacity="0.9"/>
+  <!-- code lines -->
+  <path d="M16 22h10M16 27h8M16 32h10M16 37h6" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- preview block -->
+  <rect x="38" y="22" width="10" height="8" rx="1.5" fill="#e0f2fe" opacity="0.9"/>
+  <rect x="38" y="34" width="10" height="10" rx="1.5" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.75"/>
+  <!-- matrix dots -->
+  <circle cx="32" cy="32" r="1.6" fill="#38bdf8"/>
+</svg>

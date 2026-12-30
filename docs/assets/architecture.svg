@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Matrix Editor architecture</title>
+  <desc id="arch-desc">Vite React editor talks to an Express API which routes AI edits to llama.cpp, Swarm, or Claude, with Playwright tests against the live UI.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071018"/>
+      <stop offset="100%" stop-color="#0c1a28"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7dd3fc"/>
+    </marker>
+  </defs>
+  <rect width="720" height="280" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="718" height="278" rx="15" fill="none" stroke="rgba(155,182,203,0.22)" stroke-width="2"/>
+
+  <!-- Editor -->
+  <rect x="28" y="88" width="150" height="104" rx="12" fill="#0f1c2a" stroke="#38bdf8" stroke-width="1.75"/>
+  <text x="103" y="128" text-anchor="middle" fill="#e8f4fc" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">editor/</text>
+  <text x="103" y="150" text-anchor="middle" fill="#9bb6cb" font-family="Figtree, sans-serif" font-size="12">Vite · Monaco</text>
+  <text x="103" y="170" text-anchor="middle" fill="#9bb6cb" font-family="Figtree, sans-serif" font-size="12">Babel preview</text>
+
+  <!-- Server -->
+  <rect x="250" y="88" width="150" height="104" rx="12" fill="#0f1c2a" stroke="#38bdf8" stroke-width="1.75"/>
+  <text x="325" y="128" text-anchor="middle" fill="#e8f4fc" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">server/</text>
+  <text x="325" y="150" text-anchor="middle" fill="#9bb6cb" font-family="Figtree, sans-serif" font-size="12">Express :3001</text>
+  <text x="325" y="170" text-anchor="middle" fill="#9bb6cb" font-family="Figtree, sans-serif" font-size="12">/api/agent · share</text>
+
+  <!-- Backends -->
+  <rect x="472" y="28" width="220" height="52" rx="10" fill="#0f1c2a" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="582" y="60" text-anchor="middle" fill="#e8f4fc" font-family="IBM Plex Mono, monospace" font-size="13">llama.cpp</text>
+
+  <rect x="472" y="100" width="220" height="52" rx="10" fill="#0f1c2a" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="582" y="132" text-anchor="middle" fill="#e8f4fc" font-family="IBM Plex Mono, monospace" font-size="13">Swarm coordinator</text>
+
+  <rect x="472" y="172" width="220" height="52" rx="10" fill="#0f1c2a" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="582" y="204" text-anchor="middle" fill="#e8f4fc" font-family="IBM Plex Mono, monospace" font-size="13">Claude (Anthropic)</text>
+
+  <!-- Playwright -->
+  <rect x="250" y="220" width="150" height="40" rx="10" fill="#0f1c2a" stroke="rgba(155,182,203,0.35)" stroke-width="1.5"/>
+  <text x="325" y="245" text-anchor="middle" fill="#9bb6cb" font-family="IBM Plex Mono, monospace" font-size="12">Playwright · run.js</text>
+
+  <!-- Arrows -->
+  <line x1="178" y1="140" x2="246" y2="140" stroke="#7dd3fc" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="400" y1="110" x2="468" y2="54" stroke="#7dd3fc" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="400" y1="140" x2="468" y2="126" stroke="#7dd3fc" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="400" y1="160" x2="468" y2="198" stroke="#7dd3fc" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="325" y1="192" x2="325" y2="216" stroke="#9bb6cb" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="28" y="42" fill="#9bb6cb" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="0.08em">AUTO CHAIN: LLAMA.CPP → SWARM → CLAUDE</text>
+</svg>
