@@ -49,7 +49,7 @@
           </div>
           <h1 id="hero-title">Edit React components in the browser with live preview and AI.</h1>
           <p class="lede">
-            A Vite React editor with Monaco, Babel preview, multi-backend AI (llama.cpp · Swarm · Claude), export and share APIs, plus a Playwright harness for the UI.
+            A Vite React editor with Monaco, Babel preview, multi-backend chat AI (llama.cpp · Swarm · Claude), Anthropic-backed edit tools, export and share APIs, plus a Playwright harness for the UI.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#start">Quick start</a>
@@ -73,14 +73,14 @@
             <span class="mark" aria-hidden="true"></span>
             <div>
               <h3>AI chat and inline edits</h3>
-              <p>Describe a component in chat, attach a screenshot for vision edits (routed to Claude), or select code and request an Accept/Reject diff. Style variants and review/refactor tools call the Express AI routes.</p>
+              <p>Chat generation goes through <code>/api/agent</code> and can use llama.cpp, Swarm, or Claude. Inline edits, review, audit, tests, docs, palette, and stories call Anthropic directly and require <code>ANTHROPIC_API_KEY</code>. Screenshot/vision chat prompts always route to Claude.</p>
             </div>
           </li>
           <li>
             <span class="mark" aria-hidden="true"></span>
             <div>
               <h3>Multi-backend Model panel</h3>
-              <p><code>ModelPanel</code> switches Auto / llama.cpp / Swarm / Claude. Auto tries llama.cpp → Swarm → Claude (<code>server/routes/agent.js</code>). Live status comes from <code>/api/status</code> using <code>LLAMA_CPP_URL</code> and <code>SWARM_URL</code>.</p>
+              <p><code>ModelPanel</code> switches Auto / llama.cpp / Swarm / Claude for <strong>chat generation only</strong> (<code>server/routes/agent.js</code>). Auto tries llama.cpp → Swarm → Claude. Live status comes from <code>/api/status</code> using <code>LLAMA_CPP_URL</code> and <code>SWARM_URL</code>.</p>
             </div>
           </li>
           <li>
@@ -120,10 +120,10 @@
         <p class="kicker">How it works</p>
         <h2 id="how-title">Editor UI → Express API → AI backends.</h2>
         <p class="section-lead">
-          The Vite app in <code>editor/</code> talks to the Node server. Generation and edits stream over <code>/api/agent/stream</code>; Playwright exercises the same UI.
+          The Vite app in <code>editor/</code> talks to the Node server. Chat streams over <code>/api/agent/stream</code> (llama.cpp / Swarm / Claude). Other AI tools hit Anthropic-only routes. Playwright drives the editor UI in Chromium.
         </p>
         <figure class="diagram">
-          <img src="assets/architecture.svg" width="720" height="280" alt="Architecture: editor to Express server to llama.cpp, Swarm, and Claude, with Playwright tests." />
+          <img src="assets/architecture.svg" width="720" height="280" alt="Architecture: Playwright drives the editor UI; editor talks to Express; chat can use llama.cpp, Swarm, or Claude; other AI tools use Anthropic only." />
         </figure>
         <ol class="steps">
           <li>
@@ -131,16 +131,16 @@
             <p>Install and start Vite in <code>editor/</code> (<code>npm run dev</code> → <code>http://localhost:5173</code>). Open templates, edit in Monaco, and watch Babel preview update.</p>
           </li>
           <li>
-            <h3>Start the API</h3>
-            <p>From the repo root, <code>npm run server</code> (or <code>npm start</code> via <code>scripts/start.sh</code>) listens on port 3001 for share, export, connectors, and AI routes.</p>
+            <h3>Set AI env, then start the API</h3>
+            <p>Export <code>ANTHROPIC_API_KEY</code> if you need inline edits, review, audit, tests, docs, palette, or stories. Optionally set <code>LLAMA_CPP_URL</code> and/or <code>SWARM_URL</code> for chat. Then from the repo root run <code>npm run server</code> (or <code>npm start</code> / <code>npm run dev:server</code>) on port 3001.</p>
           </li>
           <li>
-            <h3>Choose a backend</h3>
-            <p>Configure <code>LLAMA_CPP_URL</code>, <code>SWARM_URL</code>, and/or <code>ANTHROPIC_API_KEY</code>. The Model panel picks Auto or a fixed backend; screenshot prompts always use Claude.</p>
+            <h3>Pick a chat backend</h3>
+            <p>The Model panel picks Auto or a fixed chat backend for <code>/api/agent</code>; screenshot prompts always use Claude. Other AI tools stay on Anthropic regardless of the panel.</p>
           </li>
           <li>
             <h3>Automate with Playwright</h3>
-            <p>Install Chromium with <code>npm run install:browsers</code>, then run <code>node run.js --url http://localhost:5173</code> (or the suite-specific npm scripts) against a live editor.</p>
+            <p>From the repo root, install Chromium with <code>npm run install:browsers</code>, then run <code>node run.js --url http://localhost:5173</code> (or the suite-specific npm scripts) against the live editor UI.</p>
           </li>
         </ol>
         <p class="section-lead" style="margin-top: 1.75rem;">Backends selectable in the Model panel:</p>
@@ -158,36 +158,40 @@
         <p class="kicker">Quick start</p>
         <h2 id="start-title">Editor, API, then optional tests.</h2>
         <p class="section-lead">
-          Needs Node.js for the Vite editor and Express server. Playwright Chromium is required only for the test harness. AI backends are optional until you call generation routes.
+          Needs Node.js for the Vite editor and Express server. Use a second terminal for the API (the editor <code>dev</code> process keeps the first one busy). Playwright Chromium is required only for the test harness.
         </p>
         <div class="commands">
-          <pre class="command"><code><span class="cmt"># Editor UI (Vite)</span>
+          <pre class="command"><code><span class="cmt"># Terminal 1 — Editor UI (Vite)</span>
 git clone https://github.com/keepdevops/matrix-browser-editor.git
 cd matrix-browser-editor/editor
 npm install
 npm run dev
 <span class="cmt"># http://localhost:5173</span></code></pre>
-          <pre class="command"><code><span class="cmt"># API server (share, export, AI routes) — from repo root</span>
+          <pre class="command"><code><span class="cmt"># Terminal 2 — API server from repo root (set env before start)</span>
 cd matrix-browser-editor
 npm install
+
+<span class="cmt"># Required for inline edits, review, audit, tests, docs, palette, stories</span>
+export ANTHROPIC_API_KEY=your-key
+<span class="cmt"># Optional — chat generation via Model panel (/api/agent)</span>
+export LLAMA_CPP_URL=http://localhost:8080
+export SWARM_URL=http://localhost:3002
+
 npm run server
 <span class="cmt"># http://localhost:3001</span>
 <span class="cmt"># equivalents: npm start  →  scripts/start.sh</span>
 <span class="cmt">#              npm run dev:server  →  node --watch server/index.js</span></code></pre>
-          <pre class="command"><code><span class="cmt"># Playwright harness (editor must be running)</span>
+          <pre class="command"><code><span class="cmt"># Terminal 3 — Playwright harness (editor must be running)</span>
+cd matrix-browser-editor
 npm run install:browsers
 node run.js --url http://localhost:5173
-<span class="cmt"># or: npm test · npm run headed · npm run test:button · …</span>
-
-<span class="cmt"># Optional AI env (set as needed; never commit secrets)</span>
-export LLAMA_CPP_URL=http://localhost:8080
-export SWARM_URL=http://localhost:3002
-export ANTHROPIC_API_KEY=your-key</code></pre>
+<span class="cmt"># or: npm test · npm run headed · npm run test:button · …</span></code></pre>
         </div>
         <p class="kicker" style="margin-top: 2rem;">Requirements</p>
         <ul class="req-list">
           <li>Node.js with npm (editor uses Vite 8 / React 19; root server uses Express 5 and Playwright)</li>
-          <li>Optional: a reachable llama-server (<code>LLAMA_CPP_URL</code>), Swarm coordinator (<code>SWARM_URL</code>), and/or Anthropic key (<code>ANTHROPIC_API_KEY</code>)</li>
+          <li><code>ANTHROPIC_API_KEY</code> for inline edits, review, audit, tests, docs, palette, and stories</li>
+          <li>Optional for chat: llama-server (<code>LLAMA_CPP_URL</code>) and/or Swarm coordinator (<code>SWARM_URL</code>); Claude chat also uses <code>ANTHROPIC_API_KEY</code></li>
           <li>Optional Docker: root <code>Dockerfile</code> runs the API on Playwright’s Node image (port 3001)</li>
           <li>License: <strong><a href="https://github.com/keepdevops/matrix-browser-editor/blob/main/LICENSE">Apache License 2.0</a></strong></li>
         </ul>
